@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Type Making Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="style.css?v=10" />
+</head>
+<body>
+<div class="viewport">
+
+<!-- All geometry below (--x/--y = element centre, --w/--h = natural size, --a = rotation in degrees)
+     comes straight from the Figma file "Type Game". Stage is 1280x720 and is scaled as one unit. -->
+
+<!-- ============================ 1. FRONT PAGE ============================ -->
+<section id="screen-front" class="screen active"><div class="stage">
+<img class="bg" src="assets/bg_front.png" alt="" />
+<div class="r k" style="--x:601.5;--y:343.62;--w:792.46;--h:421.26;--a:-5.8"></div>
+<div class="r g" style="--x:619.5;--y:312.52;--w:792.46;--h:421.26;--a:-5.8"></div>
+<div class="t" style="--x:639.72;--y:312.54;--w:604;--h:267;--a:-6.24;--fs:64">Become the Worlds
+Fastest
+Font Designer!</div>
+<div class="r k" style="--x:848.31;--y:593.69;--w:324.66;--h:94.9;--a:10.67"></div>
+<button class="btn" id="btn-front-start" style="--px:-18;--py:17" aria-label="Let’s Start!">
+<span class="r g" style="--x:866.31;--y:576.69;--w:324.66;--h:94.9;--a:10.67"></span>
+<span class="t" style="--x:866.15;--y:577.46;--w:260;--h:67;--a:12.31;--fs:48">Let’s Start!</span>
+</button>
+</div></section>
+
+<!-- ============================ 2. INSTRUCTIONS ============================ -->
+<section id="screen-instructions" class="screen"><div class="stage">
+<img class="bg" src="assets/bg_instructions.png" alt="" />
+<div class="r k" style="--x:608.05;--y:108.56;--w:540.1;--h:92.19"></div>
+<div class="r g" style="--x:632.24;--y:89.1;--w:540.1;--h:92.19"></div>
+<div class="t" style="--x:619.66;--y:89.25;--w:307;--h:67;--a:-0.28;--fs:48">How to Do It!</div>
+
+<div class="r k" style="--x:348.42;--y:401.19;--w:484.84;--h:352.34"></div>
+<div class="r g" style="--x:359.43;--y:375.17;--w:484.84;--h:352.34"></div>
+<div class="r g" style="--x:359.5;--y:344;--w:395;--h:222"></div>
+<div class="t ins-text" id="ins-l" style="--x:359.5;--y:344;--w:365;--h:196;--fs:28"></div>
+
+<div class="r k" style="--x:922.57;--y:401.19;--w:484.84;--h:352.34"></div>
+<div class="r g" style="--x:933.58;--y:375.17;--w:484.84;--h:352.34"></div>
+<div class="r g" style="--x:933.5;--y:344;--w:395;--h:222"></div>
+<div class="t ins-text" id="ins-r" style="--x:933.5;--y:344;--w:365;--h:196;--fs:28"></div>
+
+<div id="ins-dots"></div>
+
+<button class="btn arrow" id="ins-back" style="--px:0;--py:0" aria-label="Back">
+<span class="tri" style="--x:64;--y:375;--w:84;--h:84;--a:-90"><img src="assets/next_arrow.svg" alt="" /></span>
+</button>
+<button class="btn arrow" id="ins-fwd" style="--px:0;--py:0" aria-label="Forward">
+<span class="tri" style="--x:1218;--y:368;--w:84;--h:84;--a:90"><img src="assets/next_arrow.svg" alt="" /></span>
+</button>
+
+<div class="r k" style="--x:619.76;--y:657.13;--w:324.66;--h:94.9;--a:-0.53"></div>
+<button class="btn" id="btn-letsgo" style="--px:-14.35;--py:20.17" aria-label="Let’s GO!">
+<span class="r g" style="--x:634.12;--y:636.96;--w:324.66;--h:94.9;--a:-0.53"></span>
+<span class="t" style="--x:634.62;--y:637.75;--w:205;--h:67;--a:1.11;--fs:48">Let’s GO!</span>
+</button>
+</div></section>
+
+<!-- ============================ 3. SET UP ============================ -->
+<section id="screen-setup" class="screen"><div class="stage">
+<img class="bg" src="assets/bg_setup.png" alt="" />
+
+<div class="r k" style="--x:612.76;--y:105.13;--w:324.66;--h:94.9;--a:-0.53"></div>
+<div class="r g" style="--x:627.12;--y:84.96;--w:324.66;--h:94.9;--a:-0.53"></div>
+<div class="t" style="--x:627.11;--y:85.74;--w:170;--h:67;--a:1.11;--fs:48">Set Up!</div>
+
+<div class="r k" style="--x:254.76;--y:249.13;--w:324.66;--h:94.9;--a:-0.53"></div>
+<div class="r g" style="--x:269.12;--y:228.96;--w:324.66;--h:94.9;--a:-0.53"></div>
+<div class="t" style="--x:269.11;--y:229.74;--w:120;--h:67;--a:1.11;--fs:48">Tools</div>
+
+<div class="r k" style="--x:626.76;--y:240.13;--w:324.66;--h:94.9;--a:-0.53"></div>
+<div class="r g" style="--x:641.12;--y:219.96;--w:324.66;--h:94.9;--a:-0.53"></div>
+<div class="t" style="--x:641.61;--y:220.75;--w:133;--h:67;--a:1.11;--fs:48">Timer</div>
+
+<div class="r k" style="--x:998.76;--y:229.13;--w:324.66;--h:94.9;--a:-0.53"></div>
+<div class="r g" style="--x:1013.12;--y:208.96;--w:324.66;--h:94.9;--a:-0.53"></div>
+<div class="t" id="glyphs-label" style="--x:1013.12;--y:209.74;--w:148;--h:67;--a:1.11;--fs:48">Glyphs</div>
+
+<!-- tools: pen / smooth / guides / straight line -->
+<div class="r k" style="--x:151.5;--y:379.5;--w:99;--h:85"></div>
+<button class="btn tog on" id="tool-pen" style="--px:4;--py:18" aria-label="Pen" aria-pressed="true">
+<span class="r g" style="--x:155.5;--y:361.5;--w:99;--h:85"></span>
+<img class="ico" src="assets/icon_pen.svg" alt="" style="--x:156.5;--y:361.5;--w:65;--h:65" />
+</button>
+<div class="r k" style="--x:357.5;--y:378.5;--w:99;--h:85"></div>
+<button class="btn tog on" id="tool-smooth" style="--px:4;--py:18" aria-label="Smooth strokes" aria-pressed="true">
+<span class="r g" style="--x:361.5;--y:360.5;--w:99;--h:85"></span>
+<img class="ico" src="assets/icon_wave.svg" alt="" style="--x:362;--y:360;--w:50;--h:50;--a:-65.32" />
+</button>
+<div class="r k" style="--x:151.5;--y:516.5;--w:99;--h:85"></div>
+<button class="btn tog on" id="tool-grid" style="--px:4;--py:18" aria-label="Show guides" aria-pressed="true">
+<span class="r g" style="--x:155.5;--y:498.5;--w:99;--h:85"></span>
+<img class="ico" src="assets/icon_grid_toggle.svg" alt="" style="--x:154;--y:499;--w:82;--h:82;--a:-12.05" />
+</button>
+<div class="r k" style="--x:364.5;--y:516.5;--w:99;--h:85"></div>
+<button class="btn tog off" id="tool-line" style="--px:4;--py:18" aria-label="Straight line" aria-pressed="false">
+<span class="r g" style="--x:368.5;--y:498.5;--w:99;--h:85"></span>
+<img class="ico" src="assets/icon_line.svg" alt="" style="--x:369;--y:498.75;--w:66;--h:63.5" />
+</button>
+
+<!-- timer -->
+<div class="r k" style="--x:553.93;--y:370.93;--w:151.86;--h:70.15"></div>
+<button class="btn" id="timer-dd" style="--px:6.14;--py:14.86" aria-label="Seconds per glyph" aria-haspopup="listbox">
+<span class="r g" style="--x:560.07;--y:356.07;--w:151.86;--h:70.15"></span>
+<span class="t" id="timer-val" style="--x:538.65;--y:355.78;--w:30;--h:67;--a:1.11;--fs:48">7</span>
+<span class="t" style="--x:596.5;--y:355.5;--w:19;--h:67;--a:-90;--fs:48">&lt;</span>
+</button>
+<div class="r k" style="--x:728.93;--y:370.93;--w:151.86;--h:70.15"></div>
+<div class="r g" style="--x:735.07;--y:356.07;--w:151.86;--h:70.15"></div>
+<div class="t" style="--x:736.14;--y:355.32;--w:85;--h:67;--a:1.11;--fs:48">Sec</div>
+<div id="timer-list" hidden></div>
+
+<!-- glyph sets -->
+<div class="r k" style="--x:916.93;--y:353.93;--w:151.86;--h:70.15"></div>
+<button class="btn tog on" id="cat-upper" style="--px:6.14;--py:14.86" aria-pressed="true">
+<span class="r g" style="--x:923.07;--y:339.07;--w:151.86;--h:70.15"></span>
+<span class="t" style="--x:919.14;--y:338.41;--w:95;--h:67;--a:1.11;--fs:48">ABC</span>
+</button>
+<div class="r k" style="--x:1105.93;--y:353.93;--w:151.86;--h:70.15"></div>
+<button class="btn tog off" id="cat-lower" style="--px:6.14;--py:14.86" aria-pressed="false">
+<span class="r g" style="--x:1112.07;--y:339.07;--w:151.86;--h:70.15"></span>
+<span class="t" style="--x:1107.64;--y:338.4;--w:78;--h:67;--a:1.11;--fs:48">abc</span>
+</button>
+<div class="r k" style="--x:919.93;--y:463.93;--w:151.86;--h:70.15"></div>
+<button class="btn tog on" id="cat-digits" style="--px:6.14;--py:14.86" aria-pressed="true">
+<span class="r g" style="--x:926.07;--y:449.07;--w:151.86;--h:70.15"></span>
+<span class="t" style="--x:922.14;--y:448.41;--w:81;--h:67;--a:1.11;--fs:48">123</span>
+</button>
+<div class="r k" style="--x:1105.93;--y:455.93;--w:151.86;--h:70.15"></div>
+<button class="btn tog on" id="cat-punct" style="--px:6.14;--py:14.86" aria-pressed="true">
+<span class="r g" style="--x:1112.07;--y:441.07;--w:151.86;--h:70.15"></span>
+<span class="t" style="--x:1107.64;--y:440.4;--w:118;--h:67;--a:1.11;--fs:48">.,!?-()</span>
+</button>
+
+<div class="t" id="setup-count" style="--x:1013;--y:560;--w:330;--h:40;--fs:24"></div>
+
+<div class="r k" style="--x:619.76;--y:657.13;--w:324.66;--h:94.9;--a:-0.53"></div>
+<button class="btn" id="btn-setup-go" style="--px:-14.35;--py:20.17" aria-label="START!">
+<span class="r g" style="--x:634.12;--y:636.96;--w:324.66;--h:94.9;--a:-0.53"></span>
+<span class="t" style="--x:634.62;--y:637.75;--w:230;--h:67;--a:1.11;--fs:48">START!</span>
+</button>
+<!-- TEMP TEST MODE (remove with the TEMP blocks in app.js and style.css) -->
+<label class="test-toggle"><input type="checkbox" id="test-mode" /> test mode: 5 glyphs</label>
+</div></section>
+
+<!-- ============================ 4. COUNTDOWN ============================ -->
+<section id="screen-countdown" class="screen"><div class="stage">
+<img class="bg" src="assets/bg_countdown.png" alt="" />
+<div class="t cd" id="cd-3" style="--x:640;--y:360;--w:184;--h:419;--a:10.82;--fs:300">3</div>
+<div class="t cd" id="cd-2" style="--x:640;--y:360;--w:184;--h:419;--a:-7.47;--fs:300">2</div>
+<div class="t cd" id="cd-1" style="--x:640;--y:360;--w:184;--h:419;--a:9.11;--fs:300">1</div>
+<div class="t cd" id="cd-go" style="--x:640;--y:360;--w:1096;--h:419;--a:0;--fs:300">START!</div>
+</div></section>
+
+<!-- ============================ 5. PLAY AREA ============================ -->
+<section id="screen-play" class="screen"><div class="stage">
+<img class="bg" src="assets/bg_play.png" alt="" />
+
+<div class="r k" style="--x:628.18;--y:396.6;--w:560.36;--h:496.8"></div>
+<div class="r g" style="--x:651.82;--y:362.4;--w:560.36;--h:496.8"></div>
+<div class="r g" id="cv-wrap" style="--x:652;--y:362.5;--w:484;--h:429"><canvas id="draw-canvas"></canvas></div>
+
+<div class="r k" style="--x:512.85;--y:62.51;--w:433.7;--h:72.98"></div>
+<div class="r g" style="--x:531.15;--y:57.49;--w:433.7;--h:72.98"></div>
+<div class="line" style="left:341.5px;top:48px;width:304px;height:12px;background:#000"></div>
+<div class="line" id="bar-fill" style="left:341.5px;top:48px;width:254px;height:12px;background:var(--ink)"></div>
+
+<div class="r k" style="--x:904.32;--y:59.51;--w:150.64;--h:72.98"></div>
+<button class="btn" id="btn-next" style="--px:-6.36;--py:5.02" aria-label="Next">
+<span class="r g" style="--x:910.68;--y:54.49;--w:150.64;--h:72.98"></span>
+<span class="tri" style="--x:956.88;--y:55.13;--w:34.17;--h:33.28;--a:-30"><img src="assets/next_arrow.svg" alt="" /></span>
+<span class="t" style="--x:896.5;--y:56;--w:97;--h:56;--fs:40">Next</span>
+</button>
+
+<div class="r k" style="--x:636.32;--y:663.51;--w:150.64;--h:72.98"></div>
+<div class="r g" style="--x:642.68;--y:658.49;--w:150.64;--h:72.98"></div>
+<div class="t" id="cur-glyph" style="--x:642.5;--y:658.5;--w:140;--h:89;--fs:64;color:var(--accent)">A</div>
+
+<div class="r k" style="--x:448.32;--y:662.51;--w:150.64;--h:72.98"></div>
+<button class="btn" id="btn-undo" style="--px:-6.36;--py:5.02" aria-label="Undo">
+<span class="r g" style="--x:454.68;--y:657.49;--w:150.64;--h:72.98"></span>
+<span class="t" style="--x:455;--y:654.5;--w:114;--h:67;--fs:48">Undo</span>
+</button>
+
+<div class="r k" style="--x:821.32;--y:662.51;--w:150.64;--h:72.98"></div>
+<button class="btn" id="btn-clear" style="--px:-6.36;--py:5.02" aria-label="Clear">
+<span class="r g" style="--x:827.68;--y:657.49;--w:150.64;--h:72.98"></span>
+<span class="t" style="--x:827.5;--y:654.5;--w:117;--h:67;--fs:48">Clear</span>
+</button>
+</div></section>
+
+<!-- ============================ 6. FINAL PAGE ============================ -->
+<section id="screen-final" class="screen"><div class="stage">
+<img class="bg" src="assets/bg_final.png" alt="" />
+
+<div class="r k" style="--x:623.48;--y:378.04;--w:782.97;--h:523.93"></div>
+<div class="r g" style="--x:656.52;--y:341.96;--w:782.97;--h:523.93"></div>
+<div class="r g win" id="glyph-grid" style="--x:656.77;--y:342.07;--w:676.27;--h:452.43"></div>
+
+<div class="r k" style="--x:642.05;--y:70.51;--w:614.09;--h:72.98"></div>
+<div class="r g" style="--x:667.95;--y:65.49;--w:614.09;--h:72.98"></div>
+<div class="t" style="--x:666.5;--y:63.5;--w:539;--h:67;--fs:48">You’re a Type Designer!</div>
+
+<div class="r k" style="--x:428;--y:660.5;--w:360;--h:81"></div>
+<div class="r g" style="--x:443;--y:655.5;--w:360;--h:81"></div>
+<div class="t" style="--x:445;--y:653;--w:182;--h:66;--fs:24">Click on a Glyph
+to try again</div>
+
+<div class="r k" style="--x:850;--y:660.5;--w:360;--h:81"></div>
+<button class="btn" id="btn-export" style="--px:-15;--py:5" aria-label="Export .otf">
+<span class="r g" style="--x:865;--y:655.5;--w:360;--h:81"></span>
+<span class="t" style="--x:867;--y:653.5;--w:254;--h:67;--fs:48">Export .otf</span>
+</button>
+
+<!-- placeholder: returns to the front page (look to be decided) -->
+<div class="r k" style="--x:112;--y:62;--w:200;--h:72"></div>
+<button class="btn" id="btn-restart" style="--px:-6;--py:6" aria-label="Start Over">
+<span class="r g" style="--x:118;--y:56;--w:200;--h:72"></span>
+<span class="t" style="--x:118;--y:56;--w:190;--h:50;--fs:34">Start Over</span>
+</button>
+
+<div class="line" id="sb-track" style="left:1012px;top:192px;width:12px;height:304px;background:#000"></div>
+<div class="line" id="sb-thumb" style="left:1012px;top:242px;width:12px;height:254px;background:var(--ink)"></div>
+
+<!-- name-your-font popup (opens from Export .otf) -->
+<div id="name-popup" class="popup" hidden>
+<div class="scrim" id="name-scrim"></div>
+<div class="r k" style="--x:624;--y:376;--w:700;--h:340"></div>
+<div class="r g" style="--x:640;--y:360;--w:700;--h:340"></div>
+<div class="t" style="--x:640;--y:262;--w:620;--h:67;--fs:48">Name your font!</div>
+<input id="font-name" class="name-input" type="text" maxlength="40" spellcheck="false" autocomplete="off" aria-label="Font name" />
+<div class="r k" style="--x:517;--y:461;--w:170;--h:68"></div>
+<button class="btn" id="name-cancel" style="--px:-8;--py:6" aria-label="Cancel">
+<span class="r g" style="--x:525;--y:455;--w:170;--h:68"></span>
+<span class="t" style="--x:525;--y:453;--w:160;--h:56;--fs:40">Cancel</span>
+</button>
+<div class="r k" style="--x:747;--y:461;--w:200;--h:68"></div>
+<button class="btn" id="name-ok" style="--px:-8;--py:6" aria-label="Export">
+<span class="r g" style="--x:755;--y:455;--w:200;--h:68"></span>
+<span class="t" style="--x:755;--y:453;--w:190;--h:56;--fs:40">Export</span>
+</button>
+</div>
+</div></section>
+
+</div>
+<script src="vendor/opentype.min.js"></script>
+<script src="app.js?v=10"></script>
+</body>
+</html>

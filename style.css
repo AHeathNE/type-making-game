@@ -1,0 +1,262 @@
+@import url('https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400&display=swap');
+
+:root {
+  --ink: #334abe;
+  --accent: #ff0084;
+  --card: #d9d9d9;
+  --s: 1;
+  font-family: 'Comic Relief', 'Comic Sans MS', cursive, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.viewport {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* The 1280x720 Figma frame, scaled as one rigid unit */
+.stage {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  flex: none;
+  overflow: hidden;
+  transform: scale(var(--s));
+  transform-origin: center center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* ---- rectangles: --x/--y centre, --w/--h natural size, --a rotation (deg) ---- */
+.r, .tri, .t, .ico {
+  position: absolute;
+  left: calc((var(--x) - var(--w) / 2) * 1px);
+  top: calc((var(--y) - var(--h) / 2) * 1px);
+  width: calc(var(--w) * 1px);
+  height: calc(var(--h) * 1px);
+  transform: rotate(calc(var(--a, 0) * 1deg));
+}
+
+.r {
+  border: 3px solid #000;
+  border-radius: 0;
+  display: block;
+}
+.r.k { background: #000; }
+.r.g { background: var(--card); }
+
+/* ---- text: boxes are the exact Figma text boxes, content centred ---- */
+.t {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: pre;
+  color: var(--ink);
+  font-size: calc(var(--fs) * 1px);
+  font-weight: 400;
+  line-height: normal;
+  pointer-events: none;
+}
+
+.ico { display: block; pointer-events: none; }
+
+/* equilateral triangle pointing up inside its polygon box; --a rotates it */
+.tri { display: block; pointer-events: none; }
+.tri img {
+  position: absolute;
+  left: 6.7%;
+  right: 6.7%;
+  top: 0;
+  bottom: 25%;
+  width: 86.6%;
+  height: 75%;
+}
+
+.line {
+  position: absolute;
+  border-radius: 6px;
+}
+
+/* ---- buttons: a transparent full-stage group; only the gray card takes pointer events ---- */
+.btn {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  pointer-events: none;
+  transition: transform 0.07s ease;
+}
+.btn .r.g { pointer-events: auto; cursor: pointer; }
+.btn:hover .r.g { filter: brightness(1.05); }
+.btn:active,
+.btn.pressed { transform: translate(calc(var(--px) * 1px), calc(var(--py) * 1px)); }
+.btn:focus { outline: none; }
+.btn:focus-visible .r.g { outline: 4px solid var(--accent); outline-offset: 3px; }
+
+/* toggles: pressed down (onto its shadow) = selected, raised = not selected; selected text/icons turn accent pink */
+.btn.tog.on { transform: translate(calc(var(--px) * 1px), calc(var(--py) * 1px)); }
+.btn.tog.on .t { color: var(--accent); }
+
+.btn.arrow .tri { pointer-events: auto; cursor: pointer; }
+.btn.arrow:hover .tri { filter: brightness(1.2); }
+.btn.arrow[disabled] .tri { opacity: 0.3; cursor: default; pointer-events: none; }
+
+/* ---- instructions ---- */
+.ins-text {
+  font-size: calc(var(--fs) * 1px);
+  white-space: normal;
+  line-height: 1.25;
+}
+.dot {
+  position: absolute;
+  width: 47px;
+  height: 47px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: transparent;
+}
+.dot.on { background: var(--ink); }
+
+/* ---- setup: timer dropdown + empty-selection warning ---- */
+#timer-list .opt.sel .t { color: var(--accent); }
+.shake { animation: shake 0.35s ease; }
+@keyframes shake {
+  20% { transform: rotate(calc(var(--a, 0) * 1deg)) translateX(-10px); }
+  40% { transform: rotate(calc(var(--a, 0) * 1deg)) translateX(10px); }
+  60% { transform: rotate(calc(var(--a, 0) * 1deg)) translateX(-6px); }
+  80% { transform: rotate(calc(var(--a, 0) * 1deg)) translateX(6px); }
+}
+#setup-count { color: var(--ink); opacity: 0.8; }
+
+/* ---- countdown ---- */
+.cd { opacity: 0; }
+/* one second per step: pop in, then wiggle twice (left-right, left-right) around its drawn tilt */
+.cd.show { animation: cd-wiggle 1s linear both; }
+@keyframes cd-wiggle {
+  0%   { opacity: 0; transform: rotate(calc(var(--a, 0) * 1deg)) scale(1.6); animation-timing-function: cubic-bezier(.2, 1.4, .4, 1); }
+  14%  { opacity: 1; transform: rotate(calc(var(--a, 0) * 1deg)) scale(1); animation-timing-function: ease-in-out; }
+  26%  { opacity: 1; transform: rotate(calc(var(--a, 0) * 1deg + 9deg)) scale(1); animation-timing-function: ease-in-out; }
+  40%  { opacity: 1; transform: rotate(calc(var(--a, 0) * 1deg - 9deg)) scale(1); animation-timing-function: ease-in-out; }
+  52%  { opacity: 1; transform: rotate(calc(var(--a, 0) * 1deg)) scale(1); animation-timing-function: ease-in-out; }
+  64%  { opacity: 1; transform: rotate(calc(var(--a, 0) * 1deg + 9deg)) scale(1); animation-timing-function: ease-in-out; }
+  78%  { opacity: 1; transform: rotate(calc(var(--a, 0) * 1deg - 9deg)) scale(1); animation-timing-function: ease-in-out; }
+  92%, 100% { opacity: 1; transform: rotate(calc(var(--a, 0) * 1deg)) scale(1); }
+}
+
+/* ---- play ---- */
+#cv-wrap { overflow: hidden; }
+#draw-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 478px;
+  height: 423px;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* ---- final: glyph grid in the preview window, native scrollbar hidden (custom one is drawn) ---- */
+.win {
+  overflow-y: auto;
+  scrollbar-width: none;
+  display: grid;
+  grid-template-columns: repeat(7, 86px);
+  grid-auto-rows: 76px;
+  gap: 10px 8px;
+  align-content: start;
+  justify-content: center;
+  padding: 12px 8px;
+}
+.win::-webkit-scrollbar { display: none; }
+
+.cell {
+  position: relative;
+  width: 86px;
+  height: 76px;
+  background: #f1f1f1;
+  border: 2px solid #000;
+  cursor: pointer;
+}
+.cell canvas { display: block; width: 100%; height: 100%; }
+.cell:hover { border-color: var(--accent); outline: 2px solid var(--accent); }
+.cell .lbl {
+  position: absolute;
+  right: 3px;
+  bottom: 0;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--ink);
+  opacity: 0.7;
+  pointer-events: none;
+}
+.cell.empty { opacity: 0.5; border-style: dashed; }
+#sb-thumb { cursor: grab; }
+#sb-thumb:active { cursor: grabbing; }
+
+/* TEMP TEST MODE: small checkbox on the Set Up screen, not part of the Figma design */
+.test-toggle {
+  position: absolute;
+  left: 16px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  color: var(--ink);
+  opacity: 0.8;
+  cursor: pointer;
+}
+.test-toggle input { width: 18px; height: 18px; accent-color: var(--ink); cursor: pointer; }
+
+/* ---- name-your-font popup ---- */
+.popup { position: absolute; inset: 0; }
+.scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.28); }
+.name-input {
+  position: absolute;
+  left: 360px;
+  top: 324px;
+  width: 560px;
+  height: 72px;
+  border: 3px solid #000;
+  border-radius: 0;
+  background: #f1f1f1;
+  color: var(--ink);
+  font: inherit;
+  font-size: 36px;
+  text-align: center;
+  user-select: text;
+  -webkit-user-select: text;
+  outline: none;
+}
+.name-input:focus { outline: 4px solid var(--accent); outline-offset: 2px; }
