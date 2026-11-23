@@ -4,6 +4,7 @@
   --ink: #334abe;
   --accent: #ff0084;
   --card: #d9d9d9;
+  --muted: #a3a8c4;
   --s: 1;
   font-family: 'Comic Relief', 'Comic Sans MS', cursive, sans-serif;
 }
@@ -52,7 +53,7 @@ html, body {
 }
 
 /* ---- rectangles: --x/--y centre, --w/--h natural size, --a rotation (deg) ---- */
-.r, .tri, .t, .ico {
+.r, .tri, .t, .ico, .mi {
   position: absolute;
   left: calc((var(--x) - var(--w) / 2) * 1px);
   top: calc((var(--y) - var(--h) / 2) * 1px);
@@ -84,6 +85,15 @@ html, body {
 }
 
 .ico { display: block; pointer-events: none; }
+
+/* mask icon: any single-colour SVG (--i) painted in the current ink colour, so states only change a colour */
+.mi {
+  display: block;
+  pointer-events: none;
+  background: var(--ink);
+  -webkit-mask: var(--i) center / contain no-repeat;
+  mask: var(--i) center / contain no-repeat;
+}
 
 /* equilateral triangle pointing up inside its polygon box; --a rotates it */
 .tri { display: block; pointer-events: none; }
@@ -125,6 +135,28 @@ html, body {
 /* toggles: pressed down (onto its shadow) = selected, raised = not selected; selected text/icons turn accent pink */
 .btn.tog.on { transform: translate(calc(var(--px) * 1px), calc(var(--py) * 1px)); }
 .btn.tog.on .t { color: var(--accent); }
+.btn.tog.on .mi, .btn.tog.on .dotsz { background: var(--accent); }
+
+/* not available for the chosen mark: raised, greyed, not clickable */
+.btn.na, .btn.tog.na.on { transform: none; }
+.btn.na .t, .btn.tog.on.na .t { color: var(--muted); }
+.btn.na .mi, .btn.na .dotsz, .btn.tog.on.na .mi { background: var(--muted); }
+.btn.na .r.g { pointer-events: none; cursor: default; filter: none; }
+
+/* size helper: a dot that grows with the pen weight / block size */
+.dotsz {
+  position: absolute;
+  left: calc(var(--x) * 1px);
+  top: calc(var(--y) * 1px);
+  width: calc(var(--d, 16) * 1px);
+  height: calc(var(--d, 16) * 1px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--ink);
+  pointer-events: none;
+}
+.dotsz.sq { border-radius: 0; }
+#mark-hint { opacity: 0.85; }
 
 .btn.arrow .tri { pointer-events: auto; cursor: pointer; }
 .btn.arrow:hover .tri { filter: brightness(1.2); }

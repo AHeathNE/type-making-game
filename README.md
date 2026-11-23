@@ -6,12 +6,25 @@ Draw your own font against the clock. A glyph appears, you get a few seconds to 
 
 ## How it works
 
-1. **Set Up** – pick your tools (pen, smoothing, guide lines, straight-line), the seconds per glyph, and which glyph sets to draw (`ABC`, `abc`, `123`, `.,!?-()`).
+1. **Set Up** – pick a **mark** (what goes down), your **helpers**, the seconds per glyph, and which glyph sets to draw (`ABC`, `abc`, `123`, `.,!?-()`).
 2. **Countdown** – 3, 2, 1, START!
-3. **Draw** – each glyph gets its own timer. Undo, Clear, or hit Next to move on.
+3. **Draw** – each glyph gets its own timer. Pick a **method** from the tray beside the canvas, Undo, Clear, or hit Next to move on.
 4. **Final page** – see everything you drew, click any glyph to try it again, then **Export .otf** and name your font.
 
-Strokes are drawn as centerlines and converted to filled outlines on export (mitered joins, round caps, and closed loops like "O" keep their holes), then written to a font file with [opentype.js](https://github.com/opentypejs/opentype.js). Every glyph is aligned to the same baseline and given consistent side bearings, so the result is usable as a real font.
+### Tools
+
+Tools come in three kinds:
+
+| Kind | Where | Options |
+| --- | --- | --- |
+| **Mark**: what goes down | Set Up, fixed for the whole font | **Stroke** (round pen lines) · **Shape** (solid filled shapes) · **Block** (pixel blocks on a grid) |
+| **Method**: how you put it down | Play tray, keys `1`–`4` | Pen / Lasso (freehand) · Line · Box · Oval, depending on the mark |
+| **Erase** | Play tray, key `E` | Any method cuts away instead of adding |
+| **Helpers** | Set Up | Size (pen weight or block size) · Smooth (freehand) · Snap (lines, boxes, ovals) · Guides. Greyed out when the mark can't use them |
+
+Hold **Shift** to keep lines at 45° steps and boxes and ovals square.
+
+On export, each glyph is drawn to a mask and its edges are traced into outlines, so the font matches the canvas exactly, including anything erased and the holes in letters like "O". Block fonts are traced on the block grid itself, so they come out as clean pixel fonts. Fonts are written with [opentype.js](https://github.com/opentypejs/opentype.js). Every glyph sits on the same baseline with consistent spacing, so the result works as a real font.
 
 ## Run it locally
 
@@ -35,8 +48,8 @@ An internet connection is needed for the Comic Relief web font.
 | --- | --- |
 | `index.html` | All six screens (Front, Instructions, Set Up, Countdown, Play, Final) |
 | `style.css` | Notebook / graph-paper styling |
-| `app.js` | Game flow, drawing tools, stroke-to-outline geometry, `.otf` export |
-| `assets/` | Grid-paper backgrounds and icons exported from the design |
+| `app.js` | Game flow, tool system (marks, methods, helpers), outline tracing, `.otf` export |
+| `assets/` | Grid-paper backgrounds and tool icons |
 | `tools/make_grid_bg.py` | Rebuilds a rotated grid-paper background from a screenshot |
 | `vendor/opentype.min.js` | [opentype.js](https://github.com/opentypejs/opentype.js) (MIT) |
 

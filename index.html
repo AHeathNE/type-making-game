@@ -6,7 +6,7 @@
 <title>Type Making Game</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="style.css?v=10" />
+<link rel="stylesheet" href="style.css?v=12" />
 </head>
 <body>
 <div class="viewport">
@@ -82,27 +82,52 @@ Font Designer!</div>
 <div class="r g" style="--x:1013.12;--y:208.96;--w:324.66;--h:94.9;--a:-0.53"></div>
 <div class="t" id="glyphs-label" style="--x:1013.12;--y:209.74;--w:148;--h:67;--a:1.11;--fs:48">Glyphs</div>
 
-<!-- tools: pen / smooth / guides / straight line -->
-<div class="r k" style="--x:151.5;--y:379.5;--w:99;--h:85"></div>
-<button class="btn tog on" id="tool-pen" style="--px:4;--py:18" aria-label="Pen" aria-pressed="true">
-<span class="r g" style="--x:155.5;--y:361.5;--w:99;--h:85"></span>
-<img class="ico" src="assets/icon_pen.svg" alt="" style="--x:156.5;--y:361.5;--w:65;--h:65" />
+<!-- tools, row 1 = MARK: what goes down (pick one). Not in the Figma file yet: stand-in layout. -->
+<div class="r k" style="--x:140;--y:368;--w:104;--h:88"></div>
+<button class="btn tog" id="mark-stroke" style="--px:-4;--py:18" aria-label="Mark: stroke">
+<span class="r g" style="--x:144;--y:350;--w:104;--h:88"></span>
+<span class="mi" style="--x:144;--y:336;--w:44;--h:44;--i:url(assets/icon_pen.svg)"></span>
+<span class="t" style="--x:144;--y:376;--w:100;--h:30;--fs:22">Stroke</span>
 </button>
-<div class="r k" style="--x:357.5;--y:378.5;--w:99;--h:85"></div>
-<button class="btn tog on" id="tool-smooth" style="--px:4;--py:18" aria-label="Smooth strokes" aria-pressed="true">
-<span class="r g" style="--x:361.5;--y:360.5;--w:99;--h:85"></span>
-<img class="ico" src="assets/icon_wave.svg" alt="" style="--x:362;--y:360;--w:50;--h:50;--a:-65.32" />
+<div class="r k" style="--x:266;--y:368;--w:104;--h:88"></div>
+<button class="btn tog" id="mark-shape" style="--px:-4;--py:18" aria-label="Mark: shape">
+<span class="r g" style="--x:270;--y:350;--w:104;--h:88"></span>
+<span class="mi" style="--x:270;--y:336;--w:42;--h:42;--i:url(assets/icon_shape.svg)"></span>
+<span class="t" style="--x:270;--y:376;--w:100;--h:30;--fs:22">Shape</span>
 </button>
-<div class="r k" style="--x:151.5;--y:516.5;--w:99;--h:85"></div>
-<button class="btn tog on" id="tool-grid" style="--px:4;--py:18" aria-label="Show guides" aria-pressed="true">
-<span class="r g" style="--x:155.5;--y:498.5;--w:99;--h:85"></span>
-<img class="ico" src="assets/icon_grid_toggle.svg" alt="" style="--x:154;--y:499;--w:82;--h:82;--a:-12.05" />
+<div class="r k" style="--x:392;--y:368;--w:104;--h:88"></div>
+<button class="btn tog" id="mark-block" style="--px:-4;--py:18" aria-label="Mark: block">
+<span class="r g" style="--x:396;--y:350;--w:104;--h:88"></span>
+<span class="mi" style="--x:396;--y:336;--w:42;--h:42;--i:url(assets/icon_block.svg)"></span>
+<span class="t" style="--x:396;--y:376;--w:100;--h:30;--fs:22">Block</span>
 </button>
-<div class="r k" style="--x:364.5;--y:516.5;--w:99;--h:85"></div>
-<button class="btn tog off" id="tool-line" style="--px:4;--py:18" aria-label="Straight line" aria-pressed="false">
-<span class="r g" style="--x:368.5;--y:498.5;--w:99;--h:85"></span>
-<img class="ico" src="assets/icon_line.svg" alt="" style="--x:369;--y:498.75;--w:66;--h:63.5" />
+
+<!-- tools, row 2 = HELPERS: size / smooth / snap / guides (greyed out when they don't apply to the mark) -->
+<div class="r k" style="--x:128;--y:492;--w:80;--h:76"></div>
+<button class="btn" id="help-size" style="--px:-4;--py:14" aria-label="Size">
+<span class="r g" style="--x:132;--y:478;--w:80;--h:76"></span>
+<span class="dotsz" id="size-dot" style="--x:132;--y:465"></span>
+<span class="t" id="size-label" style="--x:132;--y:500;--w:78;--h:26;--fs:18">Size</span>
 </button>
+<div class="r k" style="--x:220;--y:492;--w:80;--h:76"></div>
+<button class="btn tog" id="help-smooth" style="--px:-4;--py:14" aria-label="Smooth freehand marks">
+<span class="r g" style="--x:224;--y:478;--w:80;--h:76"></span>
+<span class="mi" style="--x:224;--y:465;--w:30;--h:30;--a:-65.32;--i:url(assets/icon_wave.svg)"></span>
+<span class="t" style="--x:224;--y:500;--w:78;--h:26;--fs:18">Smooth</span>
+</button>
+<div class="r k" style="--x:312;--y:492;--w:80;--h:76"></div>
+<button class="btn tog" id="help-snap" style="--px:-4;--py:14" aria-label="Snap lines and shapes to a grid">
+<span class="r g" style="--x:316;--y:478;--w:80;--h:76"></span>
+<span class="mi" style="--x:316;--y:465;--w:32;--h:32;--i:url(assets/icon_snap.svg)"></span>
+<span class="t" style="--x:316;--y:500;--w:78;--h:26;--fs:18">Snap</span>
+</button>
+<div class="r k" style="--x:404;--y:492;--w:80;--h:76"></div>
+<button class="btn tog" id="help-grid" style="--px:-4;--py:14" aria-label="Show guides">
+<span class="r g" style="--x:408;--y:478;--w:80;--h:76"></span>
+<span class="mi" style="--x:408;--y:465;--w:32;--h:32;--i:url(assets/icon_guides.svg)"></span>
+<span class="t" style="--x:408;--y:500;--w:78;--h:26;--fs:18">Guides</span>
+</button>
+<div class="t" id="mark-hint" style="--x:270;--y:562;--w:380;--h:36;--fs:20"></div>
 
 <!-- timer -->
 <div class="r k" style="--x:553.93;--y:370.93;--w:151.86;--h:70.15"></div>
@@ -165,6 +190,9 @@ Font Designer!</div>
 <div class="r k" style="--x:628.18;--y:396.6;--w:560.36;--h:496.8"></div>
 <div class="r g" style="--x:651.82;--y:362.4;--w:560.36;--h:496.8"></div>
 <div class="r g" id="cv-wrap" style="--x:652;--y:362.5;--w:484;--h:429"><canvas id="draw-canvas"></canvas></div>
+
+<!-- tool tray: the chosen mark's methods + Erase (built in app.js; keys 1-4 and E) -->
+<div id="tray"></div>
 
 <div class="r k" style="--x:512.85;--y:62.51;--w:433.7;--h:72.98"></div>
 <div class="r g" style="--x:531.15;--y:57.49;--w:433.7;--h:72.98"></div>
@@ -250,6 +278,6 @@ to try again</div>
 
 </div>
 <script src="vendor/opentype.min.js"></script>
-<script src="app.js?v=10"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>
