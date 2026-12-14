@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Guide Styles Mockup</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400&family=Work+Sans:wght@500&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" />
+<style>
+  :root { --ink:#334abe; --accent:#ff0084; --card:#d9d9d9; --muted:#a3a8c4; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; }
+  body {
+    width: 1600px; height: 1040px; position: relative; overflow: hidden;
+    background: #f1f1f1;
+    font-family: 'Comic Relief', 'Comic Sans MS', cursive; color: var(--ink);
+  }
+  .abs { position:absolute; }
+  /* card with the game's black drop-shadow box */
+  .card { position:absolute; background:var(--card); border:3px solid #000; box-shadow: var(--sx,-4px) var(--sy,14px) 0 0 #000; }
+  .card.on { transform: translate(var(--sx,-4px), var(--sy,14px)); box-shadow:none; }
+  .title { font-size:44px; }
+  .h { font-size:28px; }
+  .note { font-size:19px; line-height:1.3; color:#26368f; }
+  .lbl { position:absolute; left:0; right:0; text-align:center; font-size:18px; }
+  .on .lbl, .on .glyph { color:var(--accent); }
+  .glyph { position:absolute; left:0; right:0; text-align:center; line-height:1; }
+  .mi { position:absolute; background:var(--ink); -webkit-mask:var(--i) center/contain no-repeat; mask:var(--i) center/contain no-repeat; }
+  .on .mi { background:var(--accent); }
+  .na .mi, .na .lbl { background:var(--muted); color:var(--muted); }
+  .na .lbl { background:none; }
+  .dotsz { position:absolute; background:var(--ink); border-radius:50%; }
+  .arrow { position:absolute; font-size:30px; color:var(--ink); }
+  canvas { display:block; }
+  .canvas-card { padding:0; }
+  .pill { position:absolute; border:3px solid #000; background:var(--accent); color:#fff; font-size:18px; padding:4px 12px; white-space:nowrap; }
+  .key { display:inline-block; border:2px solid var(--ink); border-radius:6px; padding:0 7px; margin:0 1px; font-size:17px; line-height:24px; }
+</style>
+</head>
+<body>
+
+<div class="abs title" style="left:48px;top:26px">Guide styles <span style="font-size:24px;opacity:.75">mockup, not built yet</span></div>
+
+<!-- ================= Panel A: Set Up helper row ================= -->
+<div class="abs h" style="left:48px;top:112px">1. Set Up: Guides gets a style</div>
+<div class="abs note" style="left:48px;top:152px;width:470px">The Guides helper cycles like Size does. Each tap moves to the next style; the card shows which one is on.</div>
+
+<!-- the helper row as it would look with Serif picked -->
+<div class="card" style="left:56px;top:240px;width:80px;height:76px"><div class="dotsz" style="left:28px;top:12px;width:18px;height:18px"></div><div class="lbl" style="top:42px">Medium</div></div>
+<div class="card on" style="left:148px;top:240px;width:80px;height:76px"><div class="mi" style="left:23px;top:8px;width:30px;height:30px;--i:url(../assets/icon_wave.svg);transform:rotate(-65deg)"></div><div class="lbl" style="top:42px">Smooth</div></div>
+<div class="card" style="left:240px;top:240px;width:80px;height:76px"><div class="mi" style="left:22px;top:7px;width:32px;height:32px;--i:url(../assets/icon_snap.svg)"></div><div class="lbl" style="top:42px">Snap</div></div>
+<div class="card on" style="left:332px;top:240px;width:80px;height:76px"><div class="glyph" style="top:2px;font:600 38px 'Source Serif 4'">Aa</div><div class="lbl" style="top:42px">Serif</div></div>
+<div class="abs note" style="left:432px;top:258px;font-size:17px;width:110px">← new: Guides shows its style</div>
+
+<!-- the four states -->
+<div class="abs note" style="left:56px;top:362px;font-size:18px">Tap Guides to cycle:</div>
+<div class="card on" style="left:56px;top:396px;width:80px;height:76px"><div class="mi" style="left:22px;top:7px;width:32px;height:32px;--i:url(../assets/icon_guides.svg)"></div><div class="lbl" style="top:42px">Lines</div></div>
+<div class="arrow" style="left:146px;top:414px">›</div>
+<div class="card on" style="left:172px;top:396px;width:80px;height:76px"><div class="glyph" style="top:2px;font:500 36px 'Work Sans'">Aa</div><div class="lbl" style="top:42px">Sans</div></div>
+<div class="arrow" style="left:262px;top:414px">›</div>
+<div class="card on" style="left:288px;top:396px;width:80px;height:76px"><div class="glyph" style="top:2px;font:600 38px 'Source Serif 4'">Aa</div><div class="lbl" style="top:42px">Serif</div></div>
+<div class="arrow" style="left:378px;top:414px">›</div>
+<div class="card" style="left:404px;top:396px;width:80px;height:76px"><div class="mi" style="left:22px;top:7px;width:32px;height:32px;--i:url(../assets/icon_guides.svg);opacity:.35"></div><div class="lbl" style="top:42px">Off</div></div>
+
+<div class="abs note" style="left:56px;top:504px;width:470px">
+<b>Lines</b>: baseline, x-height and cap lines, same as now.<br/>
+<b>Sans</b> / <b>Serif</b>: the same lines plus a faint letter to trace, sized to fit the cap line and baseline.<br/>
+<b>Off</b>: a blank page.<br/><br/>
+The traced letter is only a guide. It never goes into your font.
+</div>
+
+<!-- ================= Panel B: Play canvases ================= -->
+<div class="abs h" style="left:580px;top:112px">2. Play: a faint letter to trace</div>
+<div class="abs note" style="left:580px;top:152px;width:960px">It appears behind the ink as soon as each glyph shows up, so you can trace it fast. In Block mode it snaps to the grid as light cells to fill in.</div>
+
+<div class="abs note" style="left:584px;top:218px;font-size:20px">Stroke + <b>Sans</b> (mid-draw)</div>
+<div class="card canvas-card" style="left:584px;top:250px;width:316px;height:280px;--sx:-8px;--sy:10px"><canvas id="c1"></canvas></div>
+
+<div class="abs note" style="left:932px;top:218px;font-size:20px">Shape + <b>Serif</b> (blank glyph)</div>
+<div class="card canvas-card" style="left:932px;top:250px;width:316px;height:280px;--sx:-8px;--sy:10px"><canvas id="c2"></canvas></div>
+
+<div class="abs note" style="left:1280px;top:218px;font-size:20px">Block (Small) + <b>Serif</b> (mid-draw)</div>
+<div class="card canvas-card" style="left:1280px;top:250px;width:316px;height:280px;--sx:-8px;--sy:10px"><canvas id="c3"></canvas></div>
+
+<div class="abs note" style="left:584px;top:568px;font-size:20px">Lowercase sits on the x-height line. Deep tails (g, j, p, q, y) squash to fit.</div>
+<div class="card canvas-card" style="left:584px;top:600px;width:316px;height:280px;--sx:-8px;--sy:10px"><canvas id="c4"></canvas></div>
+<div class="card canvas-card" style="left:932px;top:600px;width:316px;height:280px;--sx:-8px;--sy:10px"><canvas id="c5"></canvas></div>
+
+<div class="abs note" style="left:1280px;top:600px;width:300px;font-size:18px">
+Fonts used for the traced letters:<br/>
+<span style="font:500 26px 'Work Sans'">Work Sans</span> (sans)<br/>
+<span style="font:600 26px 'Source Serif 4'">Source Serif</span> (serif)<br/><br/>
+Both are free Google Fonts (SIL OFL), loaded the same way as Comic Relief. They're easy to swap for others later.
+</div>
+
+<!-- ================= Panel C: test-mode cheat code ================= -->
+<div class="abs h" style="left:48px;top:700px">3. Test mode becomes a cheat code</div>
+<div class="abs note" style="left:48px;top:740px;width:480px">
+The "test mode" checkbox comes off Set Up. To turn test mode on or off from Set Up:<br/>
+• type <span class="key">↑</span><span class="key">↑</span><span class="key">↓</span><span class="key">↓</span><span class="key">←</span><span class="key">→</span><span class="key">←</span><span class="key">→</span><span class="key">B</span><span class="key">A</span>, or<br/>
+• tap the <b>Set Up!</b> sign 5 times (works on touch screens).<br/>
+<code>?test</code> in the URL still works too.<br/>
+While it's on, a small pink badge stays in the corner:
+</div>
+<div class="pill" style="left:56px;top:966px">TEST MODE: 5 glyphs</div>
+<div class="abs note" style="left:300px;top:968px;font-size:18px">Same 5-glyph spread as now.</div>
+
+<script>
+(async function () {
+  const W = 478, H = 423, BASE = H * 0.8, CAP = BASE - 700 * H / 1000, XH = BASE - 500 * H / 1000;
+  const FONTS = { sans: "500 {s}px 'Work Sans'", serif: "600 {s}px 'Source Serif 4'" };
+  await Promise.all([document.fonts.load("500 100px 'Work Sans'"), document.fonts.load("600 100px 'Source Serif 4'"), document.fonts.load("20px 'Comic Relief'")]);
+
+  function setup(id, wCss) {
+    const cv = document.getElementById(id), k = 2, sc = (wCss || 310) / W;
+    cv.width = W * k * sc; cv.height = H * k * sc;
+    cv.style.width = W * sc + "px"; cv.style.height = H * sc + "px";
+    const c = cv.getContext("2d"); c.setTransform(k * sc, 0, 0, k * sc, 0, 0);
+    c.fillStyle = "#d9d9d9"; c.fillRect(0, 0, W, H);
+    return c;
+  }
+  function lines(c, block) {
+    c.save();
+    if (!block) {
+      c.strokeStyle = "rgba(51,74,190,0.28)"; c.setLineDash([4, 4]); c.beginPath();
+      c.moveTo(28, 0); c.lineTo(28, H); c.moveTo(W - 28, 0); c.lineTo(W - 28, H); c.stroke(); c.setLineDash([]);
+    }
+    for (const [y, a, w] of [[1.5, .25, 1], [CAP, .4, 1], [XH, .4, 1], [BASE, .85, 1.5], [H - 1.5, .25, 1]]) {
+      c.strokeStyle = `rgba(51,74,190,${a})`; c.lineWidth = w; c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke();
+    }
+    c.restore();
+  }
+  // fit the style's font so capitals sit exactly between the cap line and the baseline
+  function fit(style, text) {
+    const m = document.createElement("canvas").getContext("2d");
+    m.font = FONTS[style].replace("{s}", 100);
+    let size = 100 * (BASE - CAP) / m.measureText("H").actualBoundingBoxAscent;
+    m.font = FONTS[style].replace("{s}", size);
+    const t = m.measureText(text);
+    return { font: m.font, desc: t.actualBoundingBoxDescent, x: W / 2 - (t.actualBoundingBoxRight - t.actualBoundingBoxLeft) / 2, L: t.actualBoundingBoxLeft, R: t.actualBoundingBoxRight };
+  }
+  function ghost(c, style, text, x) {
+    const f = fit(style, text);
+    const room = H - BASE - 6, X = x ?? f.x;
+    c.save(); c.font = f.font; c.fillStyle = "rgba(51,74,190,0.17)";
+    if (f.desc <= room) c.fillText(text, X, BASE);
+    else {                                           // deep descenders (g, j, p, q, y): squash only the part below the baseline
+      c.save(); c.beginPath(); c.rect(0, 0, W, BASE); c.clip(); c.fillText(text, X, BASE); c.restore();
+      c.save(); c.beginPath(); c.rect(0, BASE, W, H - BASE); c.clip();
+      c.translate(0, BASE); c.scale(1, room / f.desc); c.fillText(text, X, 0); c.restore();
+    }
+    c.restore();
+    return f;
+  }
+  function pen(c, pts, w) {
+    c.save(); c.strokeStyle = "#111"; c.lineWidth = w; c.lineCap = c.lineJoin = "round";
+    c.beginPath(); c.moveTo(...pts[0]); for (const p of pts.slice(1)) c.lineTo(...p); c.stroke(); c.restore();
+  }
+
+  // 1. stroke + sans "R", stem and bowl drawn, leg still to go
+  let c = setup("c1");
+  lines(c);
+  const f = ghost(c, "sans", "R");
+  const L = f.x - f.L, Rw = f.R + f.L, sx = L + 16, mid = CAP + (BASE - CAP) * 0.52, bx = L + Rw * 0.62;
+  pen(c, [[sx, BASE], [sx, CAP + 2], [bx, CAP + 2]], 28);
+  c.save(); c.strokeStyle = "#111"; c.lineWidth = 28; c.lineCap = "round"; c.beginPath();
+  c.arc(bx, (CAP + 2 + mid) / 2, (mid - CAP - 2) / 2, -Math.PI / 2, Math.PI / 2); c.lineTo(sx, mid); c.stroke(); c.restore();
+
+  // 2. shape + serif "R", nothing drawn yet
+  c = setup("c2");
+  lines(c);
+  ghost(c, "serif", "R");
+
+  // 3. block + serif "R": ghost becomes light cells on the Big grid; a few filled in
+  c = setup("c3");
+  const rows = 20, cell = H / rows, cols = Math.floor(W / cell + 1e-6), ox = (W - cols * cell) / 2;
+  const off = document.createElement("canvas"); off.width = W; off.height = H;
+  const o = off.getContext("2d"); const g = fit("serif", "R"); o.font = g.font; o.fillStyle = "#000"; o.fillText("R", g.x, BASE);
+  const a = o.getImageData(0, 0, W, H).data, on = [];
+  for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) {
+    let n = 0, t = 0;
+    for (let y = Math.floor(r * cell); y < (r + 1) * cell; y++) for (let x = Math.floor(ox + q * cell); x < ox + (q + 1) * cell; x++) { t++; if (a[(y * W + x) * 4 + 3] > 127) n++; }
+    if (n / t >= 0.42) on.push([q, r]);
+  }
+  c.fillStyle = "rgba(51,74,190,0.17)";
+  for (const [q, r] of on) c.fillRect(ox + q * cell, r * cell, cell, cell);
+  c.save(); c.strokeStyle = "rgba(51,74,190,0.16)"; c.lineWidth = 1; c.beginPath();
+  for (let i = 0; i <= cols; i++) { c.moveTo(ox + i * cell, 0); c.lineTo(ox + i * cell, H); }
+  for (let j = 0; j <= rows; j++) { c.moveTo(ox, j * cell); c.lineTo(ox + cols * cell, j * cell); }
+  c.stroke(); c.restore();
+  lines(c, true);
+  const minQ = Math.min(...on.map((p) => p[0]));
+  c.fillStyle = "#111";
+  for (const [q, r] of on) if (q <= minQ + 2 || r <= 3) c.fillRect(ox + q * cell, r * cell, cell, cell);
+
+  // 4/5. lowercase
+  c = setup("c4"); lines(c); ghost(c, "sans", "a");
+  c = setup("c5"); lines(c); ghost(c, "serif", "g");
+  document.body.dataset.ready = "1";
+})();
+</script>
+</body>
+</html>
